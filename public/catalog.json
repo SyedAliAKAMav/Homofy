@@ -1,0 +1,10 @@
+[
+{"id":"p01","name":"Studio overshirt","category":"Clothing","description":"A relaxed everyday layer with a clean silhouette.","material":"Cotton twill","color":"Olive","price":4900,"stock":18},
+{"id":"p02","name":"Everyday trainers","category":"Clothing","description":"Minimal low-profile trainers for daily wear.","material":"Canvas / rubber","color":"Cream","price":6500,"stock":12},
+{"id":"p03","name":"Arc table lamp","category":"Home","description":"A sculptural accent for your reading corner.","material":"Powder-coated steel","color":"Sand","price":5900,"stock":9},
+{"id":"p04","name":"Ceramic pour-over set","category":"Home","description":"A considered ritual for slow mornings.","material":"Glazed ceramic","color":"Terracotta","price":3200,"stock":14},
+{"id":"p05","name":"Move yoga mat","category":"Sports","description":"A textured mat for your daily movement.","material":"TPE foam","color":"Sage","price":2900,"stock":20},
+{"id":"p06","name":"Trail water bottle","category":"Sports","description":"An insulated bottle for days on the move.","material":"Stainless steel","color":"Graphite","price":2200,"stock":24},
+{"id":"p07","name":"Quiet wireless headphones","category":"Electronics","description":"A contemporary over-ear design.","material":"ABS / fabric","color":"Charcoal","price":8900,"stock":7},
+{"id":"p08","name":"Compact desk fan","category":"Electronics","description":"A compact object for your workspace.","material":"ABS / steel","color":"Ivory","price":3900,"stock":11}
+]
