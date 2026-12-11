@@ -1,0 +1,1 @@
+{"name":"homofy","version":"1.0.0","private":true,"type":"module","engines":{"node":">=22.13.0"},"scripts":{"start":"node src/server.js","start:core":"node src/server.js --core","test":"node --test tests/*.test.js"},"dependencies":{"express":"4.21.2","react":"18.3.1","react-dom":"18.3.1"}}
