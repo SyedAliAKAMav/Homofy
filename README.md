@@ -21,7 +21,15 @@ The downloadable project archive includes three screenshots of the storefront, s
 
 ## Under the hood
 
-React 18 (class-based components), CSS, Node.js 22+, Express 4, REST API, and SQLite using Node's built-in `node:sqlite` module. Original SVG product illustrations. Prices use integer pence. `src/store.js` owns business logic, SQL and account sessions; `src/server.js` owns HTTP; `public/app.js` owns UI. Node's built-in HTTP server is also supported for testing the same handler.
+React 18 (functional components and hooks), CSS, Node.js 22+, Express 4, REST API, and SQLite using Node's built-in `node:sqlite` module. Original SVG product illustrations. Prices use integer pence. `src/store.js` owns business logic, SQL and account sessions; `src/server.js` owns HTTP; `public/app.js` owns UI. Node's built-in HTTP server is also supported for testing the same handler.
+
+### Frontend state and request handling
+
+- `useState` manages the UI and uses functional updates for basket changes.
+- `useEffect` loads the catalogue and current session on mount, with cleanup for stale responses and notification timers.
+- `useContext` shares basket and account state across `ProductCard` and `Bag`.
+- `useRef` tracks in-flight requests to prevent repeated checkout submissions while an order is being placed.
+- Explicit loading and retry states handle initial API failures. Once checkout succeeds, the basket is cleared even if refreshing the order history fails. The server remains responsible for stock and authorisation checks. This client-side guard is not a substitute for server-side idempotency.
 
 ```mermaid
 flowchart LR
@@ -66,7 +74,7 @@ Mutating requests require the `X-Demo-Request: 1` header and reject foreign orig
 npm test
 ```
 
-Nine passing tests cover account hashing, login, sessions, transaction rollback, inventory changes, role checks, order isolation and HTTP API behavior. Tested using Node.js 22.16 and actual SQLite, with the built-in HTTP server. The standalone mock UI was exercised in Chromium for browsing, filtering, registration, basket, order placement, admin updates and mobile layout. It used the locally available React 16 runtime, which is not included in this repository. npm registry access was unavailable during development, so the Express / React 18 dependency installation and integrated browser workflow still need local verification. No dependency lockfile was generated.
+Nine passing tests cover account hashing, login, sessions, transaction rollback, inventory changes, role checks, order isolation and HTTP API behavior. Tested using Node.js 22.16 and actual SQLite, with the built-in HTTP server. The standalone mock UI was exercised in Chromium for browsing, filtering, registration, basket, order placement, admin updates and mobile layout. It used the locally available React 16 runtime, which is not included in this repository. npm registry access was unavailable during development, so the Express / React 18 dependency installation and integrated browser workflow still need local verification. The later hooks refactor passed Node syntax checking and a local mock-hook smoke check for loading/retry, basket quantity limits, and duplicate checkout prevention with a failed post-order refresh. The full React 18 browser flow has not been re-tested. No dependency lockfile was generated.
 
 ## Security and scope
 
